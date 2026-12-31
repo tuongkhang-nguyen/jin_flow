@@ -1,0 +1,22 @@
+\set ON_ERROR_STOP on
+
+-- Run once per dedicated cluster as its bootstrap administrator.
+select current_database() = 'postgres'
+    and current_user = 'jinflow_local_admin'
+    and current_setting('listen_addresses') = '127.0.0.1'
+    and current_setting('password_encryption') = 'scram-sha-256'
+    and ((:'db_name' = 'jinflow' and :'db_role' = 'jinflow_app')
+        or (:'db_name' = 'jinflow_test' and :'db_role' = 'jinflow_test'))
+    and not exists (select 1 from pg_database where not datistemplate and datname <> 'postgres')
+    and not exists (select 1 from pg_roles where rolname = :'db_role')
+    and not exists (select 1 from pg_hba_file_rules
+        where error is not null or (auth_method is distinct from 'scram-sha-256'))
+    as bootstrap_allowed \gset
+
+\if :bootstrap_allowed
+    create role :"db_role" nologin nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+    create database :"db_name" owner :"db_role";
+    revoke all privileges on database :"db_name" from public;
+\else
+    do $$ begin raise exception 'Provisioning requires a fresh JinFlow loopback cluster using SCRAM'; end $$;
+\endif

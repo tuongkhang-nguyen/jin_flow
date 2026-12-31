@@ -1,0 +1,11 @@
+# The process stays on loopback behind the HTTPS proxy of the same machine. The proxy must overwrite
+# X-Forwarded-For and X-Forwarded-Proto. Only these addresses are believed when they send those headers.
+server:
+  forward-headers-strategy: native
+  tomcat:
+    remoteip:
+      internal-proxies: ${JINFLOW_TRUSTED_PROXIES:127\.0\.0\.1|0:0:0:0:0:0:0:1|::1}
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s

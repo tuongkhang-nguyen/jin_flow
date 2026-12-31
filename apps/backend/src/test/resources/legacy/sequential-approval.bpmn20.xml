@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="urn:jinflow:approval">
+    <!-- Holds IDs and routing values only. A pending task without an assignee waits for an administrator. -->
+    <process id="sequentialApproval" name="Sequential approval" isExecutable="true">
+        <startEvent id="submitted"/>
+        <userTask id="approve" name="Approve" flowable:assignee="${approver}"/>
+        <exclusiveGateway id="decided" default="finish"/>
+        <userTask id="revise" name="Revise" flowable:assignee="${requester}"/>
+        <endEvent id="approved"/>
+        <endEvent id="rejected"/>
+
+        <sequenceFlow id="begin" sourceRef="submitted" targetRef="approve"/>
+        <sequenceFlow id="decide" sourceRef="approve" targetRef="decided"/>
+        <sequenceFlow id="reject" sourceRef="decided" targetRef="rejected">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'REJECT'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="return" sourceRef="decided" targetRef="revise">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'RETURN'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="nextLevel" sourceRef="decided" targetRef="approve">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'APPROVE' &amp;&amp; level &lt;= levels}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="finish" sourceRef="decided" targetRef="approved"/>
+        <sequenceFlow id="resubmit" sourceRef="revise" targetRef="approve"/>
+    </process>
+</definitions>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="urn:jinflow:jf0b:spike">
+    <process id="spikeApproval" name="Approval v1" isExecutable="true">
+        <startEvent id="submitted"/>
+        <userTask id="step1" name="Manager" flowable:assignee="${approvers.one(execution, 'step1')}"/>
+        <exclusiveGateway id="route1" default="toStep2"/>
+        <!-- The engine evaluates the collection again on completion, so the group is fixed before the step starts. -->
+        <serviceTask id="prepareStep2" flowable:expression="${approvers.all(execution, 'step2')}"
+                     flowable:resultVariable="step2Approvers"/>
+        <userTask id="step2" name="Parallel review" flowable:assignee="${approver}">
+            <multiInstanceLoopCharacteristics isSequential="false"
+                    flowable:collection="${step2Approvers}" flowable:elementVariable="approver">
+                <completionCondition>${decision != 'APPROVE' || mode == 'ANY'}</completionCondition>
+            </multiInstanceLoopCharacteristics>
+        </userTask>
+        <exclusiveGateway id="route2" default="belowLimit"/>
+        <userTask id="step3" name="Director" flowable:assignee="${approvers.one(execution, 'step3')}"/>
+        <exclusiveGateway id="route3" default="directorApproved"/>
+        <endEvent id="approved"/>
+        <endEvent id="rejected"/>
+
+        <sequenceFlow id="start" sourceRef="submitted" targetRef="step1"/>
+        <sequenceFlow id="step1Done" sourceRef="step1" targetRef="route1"/>
+        <sequenceFlow id="toStep2" sourceRef="route1" targetRef="prepareStep2"/>
+        <sequenceFlow id="step2Prepared" sourceRef="prepareStep2" targetRef="step2"/>
+        <sequenceFlow id="reject1" sourceRef="route1" targetRef="rejected">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'REJECT'}</conditionExpression>
+        </sequenceFlow>
+
+        <sequenceFlow id="step2Done" sourceRef="step2" targetRef="route2"/>
+        <sequenceFlow id="reject2" sourceRef="route2" targetRef="rejected">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'REJECT'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="return2to1" sourceRef="route2" targetRef="step1">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'RETURN' &amp;&amp; returnTo == 'step1'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="overLimit" sourceRef="route2" targetRef="step3">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'APPROVE' &amp;&amp; amount >= 10000000}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="belowLimit" sourceRef="route2" targetRef="approved"/>
+
+        <sequenceFlow id="step3Done" sourceRef="step3" targetRef="route3"/>
+        <sequenceFlow id="reject3" sourceRef="route3" targetRef="rejected">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'REJECT'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="return3to1" sourceRef="route3" targetRef="step1">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'RETURN' &amp;&amp; returnTo == 'step1'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="return3to2" sourceRef="route3" targetRef="prepareStep2">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'RETURN' &amp;&amp; returnTo == 'step2'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="directorApproved" sourceRef="route3" targetRef="approved"/>
+    </process>
+</definitions>

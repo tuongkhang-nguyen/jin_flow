@@ -1,0 +1,1965 @@
+[
+  {
+    "id": "payment",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "label": "Người nhận tiền",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "label": "Các khoản cần trả",
+          "kind": "TABLE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "columns": [
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "label": "Nội dung",
+              "kind": "TEXT",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000004",
+              "label": "Số chứng từ",
+              "kind": "TEXT",
+              "required": false,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000005",
+              "label": "Số tiền",
+              "kind": "MONEY",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            }
+          ],
+          "totalOf": "00000000-0000-4000-8000-000000000005"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "label": "Cách trả",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000007",
+              "label": "Chuyển khoản"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000008",
+              "label": "Tiền mặt"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "label": "Ngân hàng và số tài khoản",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000006",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000007"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "label": "Hạn thanh toán",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "label": "Ghi chú",
+          "kind": "LONG_TEXT",
+          "required": false,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Xác nhận nhu cầu"
+        },
+        {
+          "branches": [
+            {
+              "name": "Từ 50 triệu",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000002",
+                    "operator": "AT_LEAST",
+                    "from": 50000000,
+                    "to": null,
+                    "values": null
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null,
+                  "name": "Trưởng phòng đồng ý"
+                },
+                {
+                  "kind": "MANAGER",
+                  "level": 2,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null,
+                  "name": "Quản lý cấp trên phê duyệt"
+                }
+              ]
+            },
+            {
+              "name": "Từ 5 triệu đến dưới 50 triệu",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000002",
+                    "operator": "AT_LEAST",
+                    "from": 5000000,
+                    "to": null,
+                    "values": null
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null,
+                  "name": "Trưởng phòng đồng ý"
+                }
+              ]
+            },
+            {
+              "name": "Còn lại",
+              "when": null,
+              "steps": []
+            }
+          ]
+        }
+      ],
+      "category": "Tài chính, kế toán",
+      "description": "Trả tiền cho nhà cung cấp hoặc hoàn tiền cho nhân viên."
+    }
+  },
+  {
+    "id": "advance",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "label": "Số tiền tạm ứng",
+          "kind": "MONEY",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "label": "Dùng vào việc gì",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "label": "Ngày cần tiền",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000015",
+          "label": "Ngày quyết toán dự kiến",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "MANAGER",
+          "level": 2,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": {
+            "fieldId": "00000000-0000-4000-8000-000000000012",
+            "atLeast": 10000000,
+            "optionIds": null
+          }
+        }
+      ],
+      "category": "Tài chính, kế toán",
+      "description": "Nhận tiền trước để làm việc, quyết toán sau."
+    }
+  },
+  {
+    "id": "budget",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000016",
+          "label": "Khoản chi",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000017",
+          "label": "Ngân sách đã duyệt",
+          "kind": "MONEY",
+          "required": true,
+          "hint": "Nhập 0 nếu chưa có trong kế hoạch.",
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000018",
+          "label": "Số tiền xin thêm",
+          "kind": "MONEY",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000019",
+          "label": "Vì sao cần và nếu không chi thì sao",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "DEPARTMENT_HEAD",
+          "level": null,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "MANAGER",
+          "level": 2,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Phê duyệt ngân sách"
+        }
+      ],
+      "category": "Tài chính, kế toán",
+      "description": "Xin thêm tiền cho khoản chưa có trong kế hoạch."
+    }
+  },
+  {
+    "id": "purchase",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000020",
+          "label": "Hàng hóa, dịch vụ cần mua",
+          "kind": "TABLE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "columns": [
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "label": "Tên",
+              "kind": "TEXT",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "label": "Số lượng",
+              "kind": "NUMBER",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000023",
+              "label": "Đơn giá",
+              "kind": "MONEY",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000024",
+              "label": "Thành tiền",
+              "kind": "MONEY",
+              "required": false,
+              "hint": null,
+              "unit": null,
+              "options": null,
+              "factors": [
+                "00000000-0000-4000-8000-000000000022",
+                "00000000-0000-4000-8000-000000000023"
+              ]
+            }
+          ],
+          "totalOf": "00000000-0000-4000-8000-000000000024"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000025",
+          "label": "Ngày cần có",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000026",
+          "label": "Lý do mua",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "branches": [
+            {
+              "name": "Từ 50 triệu",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000020",
+                    "operator": "AT_LEAST",
+                    "from": 50000000,
+                    "to": null,
+                    "values": null
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                },
+                {
+                  "kind": "MANAGER",
+                  "level": 2,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                }
+              ]
+            },
+            {
+              "name": "Từ 5 triệu đến dưới 50 triệu",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000020",
+                    "operator": "AT_LEAST",
+                    "from": 5000000,
+                    "to": null,
+                    "values": null
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                }
+              ]
+            },
+            {
+              "name": "Còn lại",
+              "when": null,
+              "steps": []
+            }
+          ]
+        }
+      ],
+      "category": "Mua hàng",
+      "description": "Mua hàng hóa, dịch vụ. Tổng tiền quyết định cấp duyệt."
+    }
+  },
+  {
+    "id": "supplier",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000027",
+          "label": "Hàng hóa, dịch vụ cần mua",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000028",
+          "label": "Các báo giá",
+          "kind": "TABLE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "columns": [
+            {
+              "id": "00000000-0000-4000-8000-000000000029",
+              "label": "Nhà cung cấp",
+              "kind": "TEXT",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000030",
+              "label": "Giá chào",
+              "kind": "MONEY",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000031",
+              "label": "Thời gian giao",
+              "kind": "TEXT",
+              "required": false,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000032",
+              "label": "Điểm mạnh, điểm yếu",
+              "kind": "TEXT",
+              "required": false,
+              "hint": null,
+              "unit": null,
+              "options": null
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000033",
+          "label": "Nhà cung cấp đề xuất",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000034",
+          "label": "Vì sao chọn nơi này",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "DEPARTMENT_HEAD",
+          "level": null,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Duyệt nhà cung cấp"
+        }
+      ],
+      "category": "Mua hàng",
+      "description": "So sánh báo giá và đề xuất nơi mua."
+    }
+  },
+  {
+    "id": "discount",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000035",
+          "label": "Khách hàng",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000036",
+          "label": "Giá trị đơn hàng",
+          "kind": "MONEY",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000037",
+          "label": "Mức giảm",
+          "kind": "NUMBER",
+          "required": true,
+          "hint": null,
+          "unit": "%",
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000038",
+          "label": "Lý do và điều kiện kèm theo",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000039",
+          "label": "Trả lời khách trước ngày",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "branches": [
+            {
+              "name": "Giảm từ 20%",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000037",
+                    "operator": "AT_LEAST",
+                    "from": 20,
+                    "to": null,
+                    "values": null
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "MANAGER",
+                  "level": 1,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                },
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                },
+                {
+                  "kind": "MANAGER",
+                  "level": 2,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                }
+              ]
+            },
+            {
+              "name": "Giảm từ 10% đến dưới 20%",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000037",
+                    "operator": "AT_LEAST",
+                    "from": 10,
+                    "to": null,
+                    "values": null
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "MANAGER",
+                  "level": 1,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                },
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                }
+              ]
+            },
+            {
+              "name": "Còn lại",
+              "when": null,
+              "steps": [
+                {
+                  "kind": "MANAGER",
+                  "level": 1,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "category": "Kinh doanh",
+      "description": "Giảm giá hoặc ưu đãi vượt mức nhân viên được tự quyết."
+    }
+  },
+  {
+    "id": "contract",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000040",
+          "label": "Loại hợp đồng",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000041",
+              "label": "Ký mới"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000042",
+              "label": "Gia hạn"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000043",
+              "label": "Sửa đổi, bổ sung"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000044",
+          "label": "Đối tác",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000045",
+          "label": "Số hợp đồng gốc",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000040",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000042",
+              "00000000-0000-4000-8000-000000000043"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000046",
+          "label": "Giá trị hợp đồng",
+          "kind": "MONEY",
+          "required": true,
+          "hint": "Nhập 0 nếu hợp đồng không ghi giá trị.",
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000047",
+          "label": "Thời hạn hợp đồng",
+          "kind": "PERIOD",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000048",
+          "label": "Nội dung thay đổi",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000040",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000043"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000049",
+          "label": "Điều khoản cần lưu ý",
+          "kind": "LONG_TEXT",
+          "required": false,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "DEPARTMENT_HEAD",
+          "level": null,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Xem xét điều khoản"
+        },
+        {
+          "kind": "MANAGER",
+          "level": 2,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": {
+            "fieldId": "00000000-0000-4000-8000-000000000046",
+            "atLeast": 100000000,
+            "optionIds": null
+          },
+          "name": "Đồng ý ký"
+        }
+      ],
+      "category": "Kinh doanh",
+      "description": "Xem xét điều khoản trước khi công ty ký."
+    }
+  },
+  {
+    "id": "supplies",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000050",
+          "label": "Vật dụng cần cấp",
+          "kind": "TABLE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "columns": [
+            {
+              "id": "00000000-0000-4000-8000-000000000051",
+              "label": "Tên",
+              "kind": "TEXT",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000052",
+              "label": "Số lượng",
+              "kind": "NUMBER",
+              "required": true,
+              "hint": null,
+              "unit": null,
+              "options": null
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000053",
+              "label": "Ghi chú",
+              "kind": "TEXT",
+              "required": false,
+              "hint": null,
+              "unit": null,
+              "options": null
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000054",
+          "label": "Ngày cần có",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        }
+      ],
+      "category": "Hành chính",
+      "description": "Xin vật dụng dùng hằng ngày cho phòng ban."
+    }
+  },
+  {
+    "id": "stamp",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000055",
+          "label": "Tên văn bản",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000056",
+          "label": "Cần làm gì",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000057",
+              "label": "Đóng dấu bản giấy"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000058",
+              "label": "Ký số"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000059",
+              "label": "Gửi ra ngoài"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000060",
+          "label": "Số bản",
+          "kind": "NUMBER",
+          "required": true,
+          "hint": null,
+          "unit": "bản",
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000056",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000057"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000061",
+          "label": "Nơi nhận",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000056",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000059"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000062",
+          "label": "Mục đích sử dụng",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "DEPARTMENT_HEAD",
+          "level": null,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Kiểm tra nội dung"
+        }
+      ],
+      "category": "Hành chính",
+      "description": "Đóng dấu, ký số hoặc gửi văn bản ra ngoài công ty."
+    }
+  },
+  {
+    "id": "vehicle",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000063",
+          "label": "Cần dùng",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000064",
+              "label": "Xe"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000065",
+              "label": "Phòng họp"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000066",
+              "label": "Thiết bị chung"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000067",
+          "label": "Thời gian dùng",
+          "kind": "PERIOD",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000068",
+          "label": "Giờ dùng",
+          "kind": "TEXT",
+          "required": false,
+          "hint": "Ví dụ: 8:00 đến 11:30.",
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000069",
+          "label": "Điểm đi và điểm đến",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000063",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000064"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000070",
+          "label": "Tên thiết bị",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000063",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000066"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000071",
+          "label": "Số người",
+          "kind": "NUMBER",
+          "required": true,
+          "hint": null,
+          "unit": "người",
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000072",
+          "label": "Mục đích",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        }
+      ],
+      "category": "Hành chính",
+      "description": "Dùng xe công ty, phòng họp hoặc thiết bị chung."
+    }
+  },
+  {
+    "id": "access",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000073",
+          "label": "Cần gì",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000074",
+              "label": "Thiết bị"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000075",
+              "label": "Phần mềm"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000076",
+              "label": "Quyền truy cập"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000077",
+          "label": "Tên thiết bị hoặc phần mềm",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000073",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000074",
+              "00000000-0000-4000-8000-000000000075"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000078",
+          "label": "Hệ thống cần vào",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000073",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000076"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000079",
+          "label": "Mức quyền",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000080",
+              "label": "Chỉ xem"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000081",
+              "label": "Được sửa"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000082",
+              "label": "Quản trị"
+            }
+          ],
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000073",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000076"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000083",
+          "label": "Dùng đến ngày",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000073",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000076"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000084",
+          "label": "Lý do",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": "Không ghi mật khẩu vào đây.",
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Xác nhận nhu cầu"
+        },
+        {
+          "branches": [
+            {
+              "name": "Quyền truy cập",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000073",
+                    "operator": "IN",
+                    "from": null,
+                    "to": null,
+                    "values": [
+                      "00000000-0000-4000-8000-000000000076"
+                    ]
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null,
+                  "name": "Đồng ý cấp quyền"
+                }
+              ]
+            },
+            {
+              "name": "Còn lại",
+              "when": null,
+              "steps": []
+            }
+          ]
+        }
+      ],
+      "category": "Công nghệ thông tin",
+      "description": "Xin máy móc, tài khoản hoặc quyền vào một hệ thống."
+    }
+  },
+  {
+    "id": "change",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000085",
+          "label": "Hệ thống",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000086",
+          "label": "Thay đổi gì",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000087",
+          "label": "Mức ảnh hưởng",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000088",
+              "label": "Thấp"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000089",
+              "label": "Vừa"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000090",
+              "label": "Cao"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000091",
+          "label": "Cách quay lại nếu hỏng",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000087",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000089",
+              "00000000-0000-4000-8000-000000000090"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000092",
+          "label": "Ngày thực hiện",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Xem xét kỹ thuật"
+        },
+        {
+          "branches": [
+            {
+              "name": "Ảnh hưởng cao",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000087",
+                    "operator": "IN",
+                    "from": null,
+                    "to": null,
+                    "values": [
+                      "00000000-0000-4000-8000-000000000090"
+                    ]
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                },
+                {
+                  "kind": "MANAGER",
+                  "level": 2,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null,
+                  "name": "Đồng ý thực hiện"
+                }
+              ]
+            },
+            {
+              "name": "Ảnh hưởng vừa",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000087",
+                    "operator": "IN",
+                    "from": null,
+                    "to": null,
+                    "values": [
+                      "00000000-0000-4000-8000-000000000089"
+                    ]
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                }
+              ]
+            },
+            {
+              "name": "Còn lại",
+              "when": null,
+              "steps": []
+            }
+          ]
+        }
+      ],
+      "category": "Công nghệ thông tin",
+      "description": "Đánh giá rủi ro trước khi đổi một hệ thống đang chạy."
+    }
+  },
+  {
+    "id": "overtime",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000093",
+          "label": "Ngày làm thêm",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000094",
+          "label": "Số giờ",
+          "kind": "NUMBER",
+          "required": true,
+          "hint": null,
+          "unit": "giờ",
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000095",
+          "label": "Hình thức bù",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000096",
+              "label": "Trả lương làm thêm"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000097",
+              "label": "Nghỉ bù"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000098",
+          "label": "Nội dung công việc",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "MANAGER",
+          "level": 2,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": {
+            "fieldId": "00000000-0000-4000-8000-000000000094",
+            "atLeast": 4,
+            "optionIds": null
+          }
+        }
+      ],
+      "category": "Nhân sự",
+      "description": "Đăng ký trước khi làm ngoài giờ."
+    }
+  },
+  {
+    "id": "trip",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000099",
+          "label": "Nơi đến",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000100",
+          "label": "Thời gian công tác",
+          "kind": "PERIOD",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "label": "Mục đích",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000102",
+          "label": "Chi phí dự kiến",
+          "kind": "MONEY",
+          "required": true,
+          "hint": "Nhập 0 nếu không phát sinh chi phí.",
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "MANAGER",
+          "level": 2,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": {
+            "fieldId": "00000000-0000-4000-8000-000000000102",
+            "atLeast": 10000000,
+            "optionIds": null
+          }
+        }
+      ],
+      "category": "Nhân sự",
+      "description": "Nơi đến, thời gian và chi phí dự kiến."
+    }
+  },
+  {
+    "id": "hiring",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000103",
+          "label": "Vị trí",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000104",
+          "label": "Số người",
+          "kind": "NUMBER",
+          "required": true,
+          "hint": null,
+          "unit": "người",
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000105",
+          "label": "Lý do tuyển",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000106",
+              "label": "Thay người nghỉ"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000107",
+              "label": "Tăng thêm người"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000108",
+          "label": "Khối lượng việc tăng thế nào",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000105",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000107"
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000109",
+          "label": "Ngày cần có người",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000110",
+          "label": "Yêu cầu công việc",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "kind": "DEPARTMENT_HEAD",
+          "level": null,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null
+        },
+        {
+          "branches": [
+            {
+              "name": "Tăng thêm người",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000105",
+                    "operator": "IN",
+                    "from": null,
+                    "to": null,
+                    "values": [
+                      "00000000-0000-4000-8000-000000000107"
+                    ]
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "MANAGER",
+                  "level": 2,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null,
+                  "name": "Đồng ý tăng nhân sự"
+                }
+              ]
+            },
+            {
+              "name": "Còn lại",
+              "when": null,
+              "steps": []
+            }
+          ]
+        }
+      ],
+      "category": "Nhân sự",
+      "description": "Xin tuyển thêm hoặc thay người cho một vị trí."
+    }
+  },
+  {
+    "id": "incident",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000111",
+          "label": "Ngày xảy ra",
+          "kind": "DATE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000112",
+          "label": "Nơi xảy ra",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000113",
+          "label": "Mức độ",
+          "kind": "CHOICE",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": [
+            {
+              "id": "00000000-0000-4000-8000-000000000114",
+              "label": "Nhẹ"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000115",
+              "label": "Có ảnh hưởng công việc"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000116",
+              "label": "Nghiêm trọng"
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000117",
+          "label": "Chuyện gì đã xảy ra",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000118",
+          "label": "Đã xử lý thế nào",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000119",
+          "label": "Cách tránh lặp lại",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null,
+          "showWhen": {
+            "fieldId": "00000000-0000-4000-8000-000000000113",
+            "optionIds": [
+              "00000000-0000-4000-8000-000000000115",
+              "00000000-0000-4000-8000-000000000116"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "informs": [
+            {
+              "kind": "DEPARTMENT_HEAD",
+              "level": null,
+              "positionId": null
+            }
+          ]
+        },
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Xác nhận sự cố"
+        },
+        {
+          "branches": [
+            {
+              "name": "Nghiêm trọng",
+              "when": {
+                "match": "ALL",
+                "checks": [
+                  {
+                    "subject": "FIELD",
+                    "fieldId": "00000000-0000-4000-8000-000000000113",
+                    "operator": "IN",
+                    "from": null,
+                    "to": null,
+                    "values": [
+                      "00000000-0000-4000-8000-000000000116"
+                    ]
+                  }
+                ]
+              },
+              "steps": [
+                {
+                  "kind": "DEPARTMENT_HEAD",
+                  "level": null,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null
+                },
+                {
+                  "kind": "MANAGER",
+                  "level": 2,
+                  "positionId": null,
+                  "mode": null,
+                  "others": null,
+                  "condition": null,
+                  "name": "Đồng ý cách khắc phục"
+                }
+              ]
+            },
+            {
+              "name": "Còn lại",
+              "when": null,
+              "steps": []
+            }
+          ]
+        }
+      ],
+      "category": "Sản xuất, vận hành",
+      "description": "Ghi nhận sự cố, cách xử lý và cách tránh lặp lại."
+    }
+  },
+  {
+    "id": "process",
+    "definition": {
+      "fields": [
+        {
+          "id": "00000000-0000-4000-8000-000000000120",
+          "label": "Việc muốn cải tiến",
+          "kind": "TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000121",
+          "label": "Hiện nay đang làm thế nào",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000122",
+          "label": "Đề xuất làm thế nào",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000123",
+          "label": "Lợi ích mong đợi",
+          "kind": "LONG_TEXT",
+          "required": true,
+          "hint": null,
+          "unit": null,
+          "options": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000124",
+          "label": "Chi phí cần có",
+          "kind": "MONEY",
+          "required": true,
+          "hint": "Nhập 0 nếu không cần chi phí.",
+          "unit": null,
+          "options": null
+        }
+      ],
+      "steps": [
+        {
+          "kind": "MANAGER",
+          "level": 1,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Góp ý"
+        },
+        {
+          "kind": "DEPARTMENT_HEAD",
+          "level": null,
+          "positionId": null,
+          "mode": null,
+          "others": null,
+          "condition": null,
+          "name": "Quyết định áp dụng"
+        }
+      ],
+      "category": "Sản xuất, vận hành",
+      "description": "Đổi cách làm hoặc quy trình để tốt hơn."
+    }
+  }
+]

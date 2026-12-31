@@ -1,0 +1,22 @@
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/test
+    # The fixture migration V9000 is already applied on existing test clusters.
+    out-of-order: true
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+# Every test user signs in from the same address.
+jinflow:
+  # Tests run the deadlines themselves.
+  deadlines:
+    enabled: false
+  sign-in:
+    max-failures-per-address: 1000
+
+flowable:
+  database-schema-update: "true"

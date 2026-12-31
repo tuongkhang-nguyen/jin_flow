@@ -1,0 +1,74 @@
+name: jinflow-jf1b-dev
+
+services:
+  db:
+    image: postgres:17.12-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${JINFLOW_COMPOSE_POSTGRES_PASSWORD:?Set the development PostgreSQL administrator password}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      JINFLOW_COMPOSE_APP_PASSWORD: ${JINFLOW_COMPOSE_APP_PASSWORD:?Set the separate development application password}
+    volumes:
+      - compose-db:/var/lib/postgresql/data
+      - ./postgresql/init-compose.sh:/docker-entrypoint-initdb.d/10-jinflow.sh:ro
+    networks: [storage]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "jinflow_app", "-d", "jinflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build:
+      context: ../apps/backend
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      SERVER_ADDRESS: 0.0.0.0
+      JINFLOW_OPENAPI_ENABLED: "false"
+      JINFLOW_DB_URL: jdbc:postgresql://db:5432/jinflow
+      JINFLOW_DB_USER: jinflow_app
+      JINFLOW_DB_PASSWORD: ${JINFLOW_COMPOSE_APP_PASSWORD:?Set the separate development application password}
+      # Only used while no platform administrator exists.
+      JINFLOW_BOOTSTRAP_ADMIN_EMAIL: ${JINFLOW_BOOTSTRAP_ADMIN_EMAIL:-}
+      JINFLOW_BOOTSTRAP_ADMIN_PASSWORD: ${JINFLOW_BOOTSTRAP_ADMIN_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [web, storage]
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8080 &&
+          printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          IFS= read -r status <&3 && [[ "$$status" == 'HTTP/1.1 200 '* ]]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ../apps/frontend
+    ports:
+      - "127.0.0.1:${JINFLOW_COMPOSE_PORT:-5173}:8080"
+    depends_on:
+      backend:
+        condition: service_started
+    networks: [web]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 4
+
+networks:
+  web:
+  storage:
+    internal: true
+
+volumes:
+  compose-db:

@@ -1,0 +1,26 @@
+\set ON_ERROR_STOP on
+
+-- Run once per server as a PostgreSQL superuser, connected to the postgres database.
+-- The roles have no password yet, so nobody can sign in until \password is run for each of them.
+select current_setting('is_superuser') = 'on'
+    and current_setting('server_version_num')::int >= 170000
+    and current_setting('password_encryption') = 'scram-sha-256'
+    and not exists (select 1 from pg_database where datname = 'jinflow')
+    and not exists (select 1 from pg_roles where rolname in ('jinflow_owner', 'jinflow_runtime', 'jinflow_backup'))
+    and not exists (select 1 from pg_hba_file_rules where error is not null or auth_method in ('trust', 'password', 'md5'))
+    as provisioning_allowed \gset
+
+\if :provisioning_allowed
+    -- Owns the schema. Used only by the migrate command of a release and by a restore.
+    create role jinflow_owner login nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+    -- Serves users. The migrate command grants it the rights it needs on tables.
+    create role jinflow_runtime login nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+    -- Reads everything for pg_dump and writes nothing.
+    create role jinflow_backup login nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+    grant pg_read_all_data to jinflow_backup;
+    create database jinflow owner jinflow_owner encoding 'UTF8' template template0;
+    revoke all privileges on database jinflow from public;
+    grant connect on database jinflow to jinflow_runtime, jinflow_backup;
+\else
+    do $$ begin raise exception 'Provisioning requires a PostgreSQL 17 superuser, SCRAM and no existing JinFlow roles or database'; end $$;
+\endif

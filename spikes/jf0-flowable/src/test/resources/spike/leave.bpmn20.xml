@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="urn:jinflow:jf0:spike">
+    <process id="spikeLeave" name="Leave workflow v1" isExecutable="true">
+        <startEvent id="submitted"/>
+        <userTask id="review" name="Manager review" flowable:candidateUsers="${reviewers}"/>
+        <exclusiveGateway id="route"/>
+        <userTask id="revise" name="Employee revision" flowable:assignee="${requester}"/>
+        <endEvent id="approved"/>
+        <endEvent id="rejected"/>
+
+        <sequenceFlow id="submittedToReview" sourceRef="submitted" targetRef="review"/>
+        <sequenceFlow id="reviewToRoute" sourceRef="review" targetRef="route"/>
+        <sequenceFlow id="toApproved" sourceRef="route" targetRef="approved">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'APPROVE'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="toRejected" sourceRef="route" targetRef="rejected">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'REJECT'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="toRevision" sourceRef="route" targetRef="revise">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'SEND_BACK'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="reappliedToReview" sourceRef="revise" targetRef="review"/>
+    </process>
+</definitions>

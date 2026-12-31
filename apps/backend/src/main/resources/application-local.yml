@@ -1,0 +1,26 @@
+spring:
+  config:
+    activate:
+      on-profile: "local & !test"
+
+# Local development serves plain HTTP on loopback.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+flowable:
+  database-schema-update: "true"
+
+jinflow:
+  openapi:
+    enabled: ${JINFLOW_OPENAPI_ENABLED:true}
+
+springdoc:
+  paths-to-match: /api/**
+  api-docs:
+    enabled: ${jinflow.openapi.enabled}
+  swagger-ui:
+    enabled: ${jinflow.openapi.enabled}
+    disable-swagger-default-url: true

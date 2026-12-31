@@ -1,0 +1,9 @@
+**
+!pom.xml
+!src/
+!src/**
+**/.env*
+**/*.dpapi
+**/*.key
+**/*.pem
+**/*.log

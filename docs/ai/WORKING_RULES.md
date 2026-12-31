@@ -1,0 +1,9 @@
+# Quy trình làm việc giữa các agent
+
+[AGENTS.md](../../AGENTS.md) giữ quy tắc bắt buộc của JinFlow. [CLAUDE.md](../../CLAUDE.md) đưa Claude Code vào cùng quy trình. Quyết định sản phẩm, kiến trúc, UI và phase thuộc tài liệu có thẩm quyền được liên kết trong [DECISIONS.md](DECISIONS.md).
+
+1. **Đầu phiên.** Đọc trạng thái và bàn giao. Kiểm Git, source, test và cấu hình trong phạm vi được giao. Bảo toàn thay đổi sẵn có. Bỏ qua dependency đã tải, output build, database data, cache và tài liệu độc quyền. Xác định acceptance criteria và đưa quyết định quan trọng còn mở cho owner. Tiếp tục việc độc lập được phép.
+2. **Trong phiên.** Giữ phạm vi phase, kiến trúc và hành vi hiện có. Tái sử dụng Shared UI và logic. Ưu tiên thay đổi nhỏ và test tập trung. Dùng toolchain hợp lệ, bảo toàn dữ liệu, chỉ dừng tiến trình JinFlow đã định danh. Tránh reset database hoặc thay đổi cài đặt máy, hạ tầng và policy ngoài phạm vi. Bảo toàn quyền backend, privacy, giấy phép và notice. Chỉ ghi tên biến hoặc placeholder cho bí mật.
+3. **Trước khi báo xong.** Chạy kiểm tra tương xứng. Ghi ngày, phiên bản, lệnh, kết quả thực tế và giới hạn. Phân biệt test mới với bằng chứng lịch sử. Dùng PASS, FAIL, BLOCKED, NOT RUN và NOT VERIFIED đúng nghĩa. Không tự commit, push, tạo remote hoặc thực hiện thao tác Git phá hủy. Một phase có thể sẵn sàng review trước khi owner nghiệm thu.
+4. **Lưu checkpoint.** Cập nhật [PROGRESS.md](../../PROGRESS.md) cho lịch sử và bằng chứng. Cập nhật [CURRENT_STATE.md](CURRENT_STATE.md) khi trạng thái hoặc verification thay đổi và [HANDOVER.md](HANDOVER.md) khi bước tiếp theo, phạm vi hoặc blocker thay đổi. Điều chỉnh [ROADMAP.md](../../ROADMAP.md) theo xác nhận owner. Giữ log lớn ngoài tài liệu hướng dẫn và liên kết tới nguồn khi có thể.
+5. **Khi có gián đoạn.** Đối chiếu lại working tree trước khi tiếp tục vì tài liệu có thể cũ hơn code. Ghi phần dang dở, test cuối, rủi ro và quyết định đang chờ để phiên sau dùng. Dừng ở gate owner theo roadmap.

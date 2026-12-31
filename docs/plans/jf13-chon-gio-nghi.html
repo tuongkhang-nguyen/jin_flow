@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ba cách chọn thời gian nghỉ</title>
+<style>
+:root{--p:#2563eb;--ink:#0f172a;--ink2:#475569;--line:#e2e8f0;--ctl:#8493a8;--soft:#f1f5f9;--sel:#eaf1ff;--selink:#1e40af;--bad:#b91c1c;--badsoft:#fff1f2;--ok:#166534;--oksoft:#ecfdf3;--warn:#92400e;--warnsoft:#fff7e6}
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0}p{margin:0}.muted{color:var(--ink2)}.small{font-size:13px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.tabs button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:start;min-height:64px}
+.tabs button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 1px var(--p);background:var(--sel)}
+.tabs b{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--ctl);border-radius:6px;padding:2px;background:#fff;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:4px;padding:6px 11px;font-weight:600;color:var(--ink2);font-size:14px;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--selink)}
+.cal{border:1px solid var(--line);border-radius:8px;padding:10px;max-width:392px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:600}
+.icon{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.grid span{font-size:12px;color:var(--ink2);padding:4px 0}
+.day{height:44px;border:0;background:none;border-radius:6px;position:relative;font-weight:600;padding:0}
+.day:hover:not(:disabled):not(.in){background:var(--soft)}
+.day:disabled{color:#94a3b8;font-weight:400;cursor:not-allowed}
+.day.in{background:var(--sel);color:var(--selink)}.day.edge{background:var(--p);color:#fff}
+.day.taken::after{content:"";position:absolute;inset:auto 0 5px;margin:auto;width:16px;height:4px;border-radius:2px;background:#c2410c}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.legend i{display:inline-block;width:16px;height:4px;border-radius:2px;background:#c2410c;vertical-align:middle;margin-inline-end:5px}
+.two{display:grid;gap:16px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}.row .d{min-width:118px;font-weight:600}.row .h{margin-inline-start:auto;color:var(--ink2);font-variant-numeric:tabular-nums}
+.field{min-height:42px;border:1px solid var(--ctl);border-radius:6px;background:#fff;padding:6px 10px}
+.line{display:grid;grid-template-columns:78px 1fr 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.line .field{width:100%;text-align:start}
+.pop{margin:0 0 12px 88px}
+.link{border:0;background:none;color:#1d4ed8;font-weight:600;text-decoration:underline;padding:6px 0}
+.sum{margin-top:16px;border-radius:8px;padding:12px 14px;background:var(--soft)}
+.sum b.big{font-size:20px;display:block;line-height:1.3}.sum.bad{background:var(--badsoft);color:var(--bad)}.sum.ok{background:var(--oksoft);color:var(--ok)}
+.bar{display:flex;gap:2px;touch-action:none;user-select:none;margin:4px 0 2px}
+.bar div{flex:1;height:44px;background:var(--soft);border-radius:3px;cursor:pointer}.bar div.on{background:var(--p)}.bar div.lunch{flex:1.4;background:repeating-linear-gradient(45deg,#fff,#fff 4px,#e2e8f0 4px,#e2e8f0 8px);cursor:default}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px}
+.try{margin-top:18px}.try li{margin:3px 0}
+@media(max-width:560px){.tabs{grid-template-columns:1fr}.tabs button{min-height:0}.line{grid-template-columns:1fr 1fr}.line label{grid-column:1/-1;margin-bottom:-6px}.pop{margin-inline-start:0}.row .h{margin-inline-start:0}.cal{max-width:none}.card{padding:14px}}
+</style></head><body><main>
+<h1>Ba cách chọn thời gian nghỉ</h1>
+<p class="muted">Bấm thử từng cách. Hôm nay là 28/12/2026, bạn dùng được 7 ngày 4 giờ. Giờ làm 08:30–12:00 và 13:00–17:30.</p>
+<div class="tabs" id="tabs"></div>
+<section class="card"><div class="head"><h2 id="title"></h2><span class="muted small" id="clicks"></span></div>
+<div id="body"></div><div class="sum" id="sum" role="status"></div>
+<div class="foot"><span class="muted small" id="note"></span><button class="field" id="reset">Làm lại</button></div></section>
+<div class="try"><b>Thử bốn việc này ở mỗi cách</b><ol class="muted"><li>Nghỉ cả ngày 08/01/2027.</li><li>Nghỉ buổi chiều 08/01/2027.</li><li>Nghỉ từ chiều thứ sáu 08/01 đến hết sáng thứ hai 11/01.</li><li>Đi khám 10:00 đến 14:30 ngày 12/01.</li></ol></div>
+</main><script>
+const B=[[510,720],[780,1050]],HOL={"2027-01-01":"Tết Dương lịch"},TAKEN={"2027-01-14":"đơn #110","2027-01-15":"đơn #110","2027-01-18":"đơn #127"},TODAY="2026-12-28",FREE=60;
+const D=864e5,ms=i=>Date.parse(i),iso=t=>new Date(t).toISOString().slice(0,10),wd=i=>new Date(ms(i)).getUTCDay();
+const T=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),dm=i=>i.slice(8)+"/"+i.slice(5,7);
+const W=["chủ nhật","thứ hai","thứ ba","thứ tư","thứ năm","thứ sáu","thứ bảy"],off=i=>wd(i)%6===0||HOL[i];
+const starts=B.flatMap(([a,b])=>Array.from({length:(b-a)/30},(_,k)=>a+k*30)),ends=starts.map(x=>x+30);
+const range=(a,b)=>{const r=[];for(let t=ms(a);t<=ms(b);t+=D)r.push(iso(t));return r};
+const dur=h=>{const d=h/8|0,r=h-d*8;return[d&&d+" ngày",r&&r.toLocaleString("vi-VN")+" giờ"].filter(Boolean).join(" ")||"0 giờ"};
+const clip=(a,b)=>B.reduce((s,[x,y])=>s+Math.max(0,Math.min(b,y)-Math.max(a,x)),0)/60;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const opts=[["Lịch, rồi từng ngày","Thấy ngay lịch, bấm ngày"],["Từ và đến","Hai dòng, không phải chọn kiểu"],["Kéo trên thanh giờ","Tô phần muốn nghỉ"]];
+let way=0,s,clicks=0;const fresh=()=>({a:"",b:"",m:"2027-01",days:{},each:false,open:"",t1:510,t2:1050,bars:{}});s=fresh();
+const el=id=>document.getElementById(id);
+const work=()=>s.a?range(s.a,s.b).filter(i=>!off(i)):[];
+const part=i=>{if(way===0){const d=s.days[i]||{k:"all"};return d.k==="all"?[510,1050]:d.k==="am"?B[0]:d.k==="pm"?B[1]:[d.x,d.y]}
+ if(way===1)return[i===s.a?s.t1:510,i===s.b?s.t2:1050];const on=s.bars[i];if(!on)return[510,1050];return on};
+const hrs=i=>clip(...part(i));
+function cal(pick,only){const[y,mo]=s.m.split("-").map(Number),first=`${s.m}-01`,pad=(wd(first)+6)%7,n=new Date(Date.UTC(y,mo,0)).getUTCDate();
+ let h=`<div class="cal"><div class="calhead"><button class="icon" data-m="-1" aria-label="Tháng trước">‹</button>Tháng ${mo}/${y}<button class="icon" data-m="1" aria-label="Tháng sau">›</button></div><div class="grid">`+["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<span>${x}</span>`).join("")+"<span></span>".repeat(pad);
+ for(let k=1;k<=n;k++){const i=`${s.m}-${String(k).padStart(2,"0")}`,dis=off(i)||i<TODAY;const inn=s.a&&i>=s.a&&i<=s.b&&!off(i),e=i===s.a||i===s.b;
+ h+=`<button class="day ${inn?"in":""} ${inn&&e?"edge":""} ${TAKEN[i]?"taken":""}" data-${pick}="${i}" ${dis?"disabled":""} aria-label="${W[wd(i)]} ${dm(i)}${HOL[i]?", "+HOL[i]:""}${TAKEN[i]?", đã xin nghỉ ở "+TAKEN[i]:""}" title="${HOL[i]||(TAKEN[i]?"Đã xin nghỉ, "+TAKEN[i]:"")}">${k}</button>`}
+ return h+`</div><div class="legend small muted"><span><i></i>Đã xin nghỉ</span><span style="color:#94a3b8">Số nhạt: cuối tuần, ngày lễ, đã qua</span></div></div>`}
+const sel=(list,v,name,lab)=>`<select class="field" data-s="${name}" aria-label="${lab}">`+list.map(m=>`<option value="${m}" ${m===v?"selected":""}>${T(m)}${m===510?" · đầu giờ sáng":m===780?" · đầu giờ chiều":m===720?" · hết buổi sáng":m===1050?" · hết giờ làm":""}</option>`).join("")+"</select>";
+const names={all:"Cả ngày",am:"Sáng",pm:"Chiều",hr:"Giờ khác"};
+function rowDay(i){const d=s.days[i]||{k:"all"};return`<div class="row"><span class="d">${cap(W[wd(i)])} ${dm(i)}</span><span class="seg" role="group" aria-label="Nghỉ lúc nào ngày ${dm(i)}">${Object.entries(names).map(([k,n])=>`<button data-k="${k}" data-i="${i}" aria-pressed="${d.k===k}">${n}</button>`).join("")}</span>${d.k==="hr"?`<span>${sel(starts,d.x,"x:"+i,"Từ giờ")} đến ${sel(ends.filter(e=>e>d.x),d.y,"y:"+i,"Đến giờ")}</span>`:""}<span class="h">${dur(hrs(i))}</span></div>`}
+const bodies=[()=>{const w=work();let list="";if(w.length){const many=w.length>3&&!s.each;list=many?`<div class="row"><span class="d" style="min-width:0">${cap(W[wd(w[0])])} ${dm(w[0])} đến ${W[wd(w.at(-1))]} ${dm(w.at(-1))}</span><span class="h">${w.length} ngày, nghỉ cả ngày</span></div><button class="link" data-each="1">Chỉnh giờ từng ngày</button>`:w.map(rowDay).join("")}
+ return`<div class="two">${cal("d")}<div>${list||'<p class="muted">Bấm một ngày để nghỉ ngày đó. Bấm thêm ngày sau để nghỉ cả khoảng.</p>'}</div></div>`},
+()=>{const L=(k,t,i,tm,list,n)=>`<div class="line"><label>${t}</label><button class="field" data-open="${k}">${i?cap(W[wd(i)])+" "+dm(i):"Chọn ngày"}</button>${sel(list,tm,n,t+", giờ")}</div>${s.open===k?`<div class="pop">${cal(k)}</div>`:""}`;
+ const one=s.a&&s.a===s.b,now=s.t1===510&&s.t2===1050?"all":s.t1===510&&s.t2===720?"am":s.t1===780&&s.t2===1050?"pm":"";
+ return L("a","Nghỉ từ",s.a,s.t1,starts,"t1")+L("b","Đến",s.b,s.t2,ends,"t2")+(one?`<p class="small muted">Chọn nhanh <span class="seg">${["all","am","pm"].map(k=>`<button data-q="${k}" aria-pressed="${now===k}">${names[k]}</button>`).join("")}</span></p>`:"")},
+()=>{const w=work();const bar=i=>{const[x,y]=part(i);return`<div class="row" style="display:block"><div style="display:flex"><b>${cap(W[wd(i)])} ${dm(i)}</b><span class="h">${T(x)} đến ${T(y)}, ${dur(hrs(i))}</span></div><div class="bar" data-bar="${i}">${starts.map((m,k)=>(k===7?'<div class="lunch" title="Nghỉ trưa"></div>':"")+`<div data-c="${m}" class="${m>=x&&m<y?"on":""}"></div>`).join("")}</div><div class="ticks"><span>08:30</span><span>12:00–13:00</span><span>17:30</span></div></div>`};
+ const show=w.length>2?[w[0],w.at(-1)]:w;return cal("d")+`<div style="margin-top:10px">${show.map(bar).join("")||'<p class="muted">Bấm một ngày, hoặc hai ngày để chọn cả khoảng. Sau đó kéo trên thanh giờ.</p>'}${w.length>2?`<p class="small muted">Các ngày ở giữa nghỉ cả ngày.</p>`:""}</div>`}];
+function render(){el("tabs").innerHTML=opts.map(([a,b],k)=>`<button aria-pressed="${way===k}" data-w="${k}"><b>${k+1}. ${a}</b><span class="small muted">${b}</span></button>`).join("");
+ el("title").textContent="Thời gian nghỉ";el("clicks").textContent=clicks+" lần bấm";el("body").innerHTML=bodies[way]();
+ const w=work(),h=w.reduce((x,i)=>x+hrs(i),0),bad=w.find(i=>TAKEN[i]),skip=s.a?range(s.a,s.b).filter(off):[],box=el("sum");
+ let c="",t=`<b class="big">Chưa chọn ngày</b>Bạn dùng được 7 ngày 4 giờ phép năm.`;
+ if(w.length){const p=part(w[0]),q=part(w.at(-1));t=`<b class="big">Nghỉ ${dur(h)}</b>Từ ${T(p[0])} ${W[wd(w[0])]} ${dm(w[0])} đến ${T(q[1])} ${W[wd(w.at(-1))]} ${dm(w.at(-1))}${skip.length?`. Không tính ${skip.map(dm).join(", ")}`:""}.`;
+ if(bad){c="bad";t+=`<br><b>Ngày ${dm(bad)} đã xin nghỉ ở ${TAKEN[bad]}.</b>`}else if(h>FREE){c="bad";t+=`<br><b>Bạn chỉ dùng được 7 ngày 4 giờ, cần bớt ${dur(h-FREE)}.</b>`}else if(!h){c="bad";t=`<b class="big">Giờ kết thúc phải sau giờ bắt đầu</b>`}else{c="ok";t+=`<br>Sau đơn này còn ${dur(FREE-h)}.`}}
+ box.className="sum "+c;box.innerHTML=t;el("note").textContent=["Một ngày là một lần bấm. Lịch cho thấy ngày lễ và ngày đã xin.","Gọn nhất trên điện thoại. Không thấy lịch khi chưa mở.","Dễ hình dung, nhưng kéo trên điện thoại dễ lệch."][way]}
+const pickRange=i=>{if(!s.a||s.a!==s.b||i<=s.a){s.a=s.b=i}else s.b=i;s.days={};s.bars={};s.each=false};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.w!==undefined){way=+d.w;s=fresh();clicks=0;return render()}if(b.id==="reset"){s=fresh();clicks=0;return render()}clicks++;
+ if(d.m){const[y,m]=s.m.split("-").map(Number);s.m=new Date(Date.UTC(y,m-1+ +d.m,1)).toISOString().slice(0,7)}
+ else if(d.d)pickRange(d.d);else if(d.a){s.a=d.a;if(!s.b||s.b<s.a)s.b=s.a;s.open=""}else if(d.b){s.b=d.b;if(!s.a||s.a>s.b)s.a=s.b;s.open=""}
+ else if(d.open)s.open=s.open===d.open?"":d.open;else if(d.each)s.each=true;
+ else if(d.q){[s.t1,s.t2]={all:[510,1050],am:B[0],pm:B[1]}[d.q]}
+ else if(d.k)s.days[d.i]=d.k==="hr"?{k:"hr",x:600,y:870}:{k:d.k};render()});
+document.addEventListener("change",e=>{const n=e.target.dataset.s;if(!n)return;clicks+=2;const v=+e.target.value;if(n==="t1")s.t1=v;else if(n==="t2")s.t2=v;else{const[k,i]=n.split(":");s.days[i][k]=v;if(s.days[i].y<=s.days[i].x)s.days[i].y=ends.find(x=>x>s.days[i].x)}render()});
+let drag;const cell=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-c]");return c&&{i:c.parentNode.dataset.bar,m:+c.dataset.c}};
+document.addEventListener("pointerdown",e=>{const c=cell(e);if(c){drag=c;clicks++;s.bars[c.i]=[c.m,c.m+30];render()}});
+document.addEventListener("pointermove",e=>{if(!drag)return;const c=cell(e);if(c&&c.i===drag.i){s.bars[c.i]=[Math.min(drag.m,c.m),Math.max(drag.m,c.m)+30];render()}});
+document.addEventListener("pointerup",()=>drag=null);render();
+</script></body></html>

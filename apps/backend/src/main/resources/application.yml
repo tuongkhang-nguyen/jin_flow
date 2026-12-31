@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: jinflow-backend
+  main:
+    log-startup-info: false
+  web:
+    error:
+      include-binding-errors: never
+      include-message: never
+      include-path: never
+      include-stacktrace: never
+      include-exception: false
+      whitelabel:
+        enabled: false
+  datasource:
+    url: ${JINFLOW_DB_URL}
+    username: ${JINFLOW_DB_USER}
+    password: ${JINFLOW_DB_PASSWORD}
+  flyway:
+    default-schema: public
+    clean-disabled: true
+    validate-on-migrate: true
+    baseline-on-migrate: false
+
+server:
+  address: 127.0.0.1
+  port: ${JINFLOW_HTTP_PORT:8080}
+  servlet:
+    session:
+      timeout: 60m
+      tracking-modes: cookie
+      cookie:
+        name: JINFLOW_SESSION
+        http-only: true
+        same-site: strict
+        secure: true
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+management:
+  endpoints:
+    access:
+      default: none
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      access: read-only
+      show-details: never
+      show-components: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+
+flowable:
+  database-schema-update: "false"
+  check-process-definitions: false
+  async-executor-activate: false
+  idm:
+    enabled: false
+  eventregistry:
+    enabled: false
+
+jinflow:
+  database:
+    # Only read by the migrate command.
+    runtime-role: ${JINFLOW_DB_RUNTIME_USER:}
+  sign-in:
+    # Failed sign-ins from one address within 15 minutes. Colleagues can share one office address.
+    max-failures-per-address: 50
+  bootstrap-admin:
+    email: ${JINFLOW_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${JINFLOW_BOOTSTRAP_ADMIN_PASSWORD:}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

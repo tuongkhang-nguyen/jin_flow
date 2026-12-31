@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             targetNamespace="urn:jinflow:jf1a:test">
+    <process id="foundationSmoke" isExecutable="true">
+        <startEvent id="start"/>
+        <userTask id="verifyLifecycle" name="Verify test execution"/>
+        <endEvent id="end"/>
+        <sequenceFlow id="beginVerification" sourceRef="start" targetRef="verifyLifecycle"/>
+        <sequenceFlow id="finishVerification" sourceRef="verifyLifecycle" targetRef="end"/>
+    </process>
+</definitions>

@@ -1,0 +1,53 @@
+# References and local configuration
+/reference/
+*.zip
+.env
+.env.*
+!.env.example
+*.local.yml
+*.local.yaml
+*.local.properties
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.kdbx
+*.dpapi
+.pgpass
+pgpass.conf
+/credentials/
+/secrets/
+*.password
+*.passwd
+password.txt
+
+# Build outputs and dependencies
+target/
+build/
+dist/
+node_modules/
+*.class
+
+# Local databases, portable tooling and logs
+pgdata/
+postgres-data/
+/data/
+JinFlow-Local/
+/.local/
+/tools/
+toolchains/
+logs/
+*.log
+*.tmp
+*.swp
+
+# Machine-specific settings
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+*.iml
+*.code-workspace
+Thumbs.db

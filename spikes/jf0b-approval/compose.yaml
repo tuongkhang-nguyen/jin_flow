@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_DB: jf0b_approval
+      POSTGRES_USER: jf0b_spike
+      POSTGRES_PASSWORD: ${JF0B_DB_PASSWORD:?Set a disposable password for the local spike}
+    ports:
+      - "127.0.0.1:55433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "jf0b_spike", "-d", "jf0b_approval"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

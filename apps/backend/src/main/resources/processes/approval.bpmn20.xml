@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:flowable="http://flowable.org/bpmn"
+             targetNamespace="urn:jinflow:approval">
+    <!-- One model for every route. It holds IDs and routing values only. Each step is one pass through "approve" with a
+         task per approver. An empty approver leaves the task unassigned until an administrator steps in. -->
+    <process id="approval" name="Approval" isExecutable="true">
+        <startEvent id="submitted"/>
+        <!-- The engine evaluates the collection again on completion, so the group is fixed before the step starts. -->
+        <serviceTask id="fixApprovers" flowable:expression="${nextApprovers}" flowable:resultVariable="approvers"/>
+        <serviceTask id="fixMode" flowable:expression="${nextAny}" flowable:resultVariable="any"/>
+        <userTask id="approve" name="Approve" flowable:assignee="${approver == '' ? null : approver}">
+            <multiInstanceLoopCharacteristics isSequential="false" flowable:collection="${approvers}"
+                                              flowable:elementVariable="approver">
+                <completionCondition>${decision != 'APPROVE' || any}</completionCondition>
+            </multiInstanceLoopCharacteristics>
+        </userTask>
+        <!-- No default flow: an unknown decision fails instead of approving. -->
+        <exclusiveGateway id="decided"/>
+        <userTask id="revise" name="Revise" flowable:assignee="${requester}"/>
+        <endEvent id="approved"/>
+        <endEvent id="rejected"/>
+
+        <sequenceFlow id="begin" sourceRef="submitted" targetRef="fixApprovers"/>
+        <sequenceFlow id="approversFixed" sourceRef="fixApprovers" targetRef="fixMode"/>
+        <sequenceFlow id="modeFixed" sourceRef="fixMode" targetRef="approve"/>
+        <sequenceFlow id="decide" sourceRef="approve" targetRef="decided"/>
+        <sequenceFlow id="reject" sourceRef="decided" targetRef="rejected">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'REJECT'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="return" sourceRef="decided" targetRef="revise">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'RETURN'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="sendBack" sourceRef="decided" targetRef="fixApprovers">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'SEND_BACK'}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="nextStep" sourceRef="decided" targetRef="fixApprovers">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'APPROVE' &amp;&amp; level &lt;= levels}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="finish" sourceRef="decided" targetRef="approved">
+            <conditionExpression xsi:type="tFormalExpression">${decision == 'APPROVE' &amp;&amp; level &gt; levels}</conditionExpression>
+        </sequenceFlow>
+        <sequenceFlow id="resubmit" sourceRef="revise" targetRef="fixApprovers"/>
+    </process>
+</definitions>

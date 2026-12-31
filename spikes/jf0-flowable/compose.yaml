@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_DB: jf0_flowable
+      POSTGRES_USER: jf0_spike
+      POSTGRES_PASSWORD: ${JF0_DB_PASSWORD:?Set a disposable password for the local spike}
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "jf0_spike", "-d", "jf0_flowable"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

@@ -1,0 +1,64 @@
+JF.0b, 2026-12-24. Oracle Java 21.0.8, Maven 3.9.11, Flowable 8.0.0, Spring Boot 4.1.4, PostgreSQL 17.5
+
+Run 1 | Finished at: 2026-12-24T20:01:09+07:00
+PostgreSQL 17.5
+JF0B-03 cancelled sibling deleteReason: MI_END
+JF0B-05 BPMN acting task completedBy=director deleteReason=null
+JF0B-05 ENGINE_API acting task completedBy=null deleteReason=Change activity to step1
+JF0B-16 no lock approve/approve: FlowableOptimisticLockingException | OK x3
+JF0B-16 no lock approve/approve: OK | FlowableOptimisticLockingException x17
+JF0B-16 no lock reassign/approve: OK | FlowableOptimisticLockingException x20
+JF0B-16 no lock withdraw/approve: OK | PersistenceException x20
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Run 2 | Finished at: 2026-12-24T20:01:47+07:00
+PostgreSQL 17.5
+JF0B-03 cancelled sibling deleteReason: MI_END
+JF0B-05 BPMN acting task completedBy=director deleteReason=null
+JF0B-05 ENGINE_API acting task completedBy=null deleteReason=Change activity to step1
+JF0B-16 no lock approve/approve: FlowableOptimisticLockingException | OK x4
+JF0B-16 no lock approve/approve: OK | FlowableOptimisticLockingException x16
+JF0B-16 no lock reassign/approve: OK | FlowableOptimisticLockingException x20
+JF0B-16 no lock withdraw/approve: FlowableOptimisticLockingException | OK x1
+JF0B-16 no lock withdraw/approve: OK | PersistenceException x19
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Run 3 | Finished at: 2026-12-24T20:02:25+07:00
+PostgreSQL 17.5
+JF0B-03 cancelled sibling deleteReason: MI_END
+JF0B-05 BPMN acting task completedBy=director deleteReason=null
+JF0B-05 ENGINE_API acting task completedBy=null deleteReason=Change activity to step1
+JF0B-16 no lock approve/approve: FlowableOptimisticLockingException | OK x8
+JF0B-16 no lock approve/approve: OK | FlowableOptimisticLockingException x12
+JF0B-16 no lock reassign/approve: OK | FlowableOptimisticLockingException x20
+JF0B-16 no lock withdraw/approve: FlowableOptimisticLockingException | OK x1
+JF0B-16 no lock withdraw/approve: OK | PersistenceException x19
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Run 3 test cases
+  jf0b01ConditionalRouteUsesTheLimitItself PASS (0.425 s)
+  jf0b02ParallelAllWaitsForEveryone PASS (0.298 s)
+  jf0b03ParallelAnyClosesTheRemainingTask PASS (2.043 s)
+  jf0b04OneRejectionEndsTheParallelStep(String)[1] PASS (0.103 s)
+  jf0b04OneRejectionEndsTheParallelStep(String)[2] PASS (0.105 s)
+  jf0b05ReturnRepeatsEveryLaterStep(ReturnStyle)[1] PASS (0.648 s)
+  jf0b05ReturnRepeatsEveryLaterStep(ReturnStyle)[2] PASS (0.479 s)
+  jf0b06ReturnIntoAndOutOfAParallelStep(ReturnStyle)[1] PASS (0.224 s)
+  jf0b06ReturnIntoAndOutOfAParallelStep(ReturnStyle)[2] PASS (0.24 s)
+  jf0b07InvalidReturnTargetsAreRefusedByTheApplication PASS (0.402 s)
+  jf0b08WithdrawOnlyBeforeTheFirstDecision PASS (0.15 s)
+  jf0b09ReassignMovesTheRightToDecide PASS (0.789 s)
+  jf0b10OrganizationChangesAffectOnlyLaterSteps PASS (0.373 s)
+  jf0b11PendingReviewerCanFinishAfterLosingTheGroupRole PASS (0.101 s)
+  jf0b12SelfApprovalEscalatesAndMissingApproverRollsBack PASS (0.427 s)
+  jf0b13FailureBeforeCommitRestoresEverything(ReturnStyle)[1] PASS (0.298 s)
+  jf0b13FailureBeforeCommitRestoresEverything(ReturnStyle)[2] PASS (0.457 s)
+  jf0b14ReturnStaysOnThePinnedVersion PASS (0.567 s)
+  jf0b15RowLockSerializesBothOrders PASS (8.468 s)
+  jf0b16EngineOnlyCompetitionStaysAtomicButNeedsRetry PASS (2.519 s)
+
+Before the approver snapshot was added (20 cases, 1 error)
+  jf0b11PendingReviewerCanFinishAfterLosingTheGroupRole ERROR: NoApprover while evaluating ${approvers.all(execution, 'step2')} on completion
